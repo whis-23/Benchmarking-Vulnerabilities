@@ -1,0 +1,71 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{colortbl}
+
+\geometry{margin=1in}
+
+\title{Detailed Cost Estimate: Comparative Security Benchmarking across LLM Platforms}
+\author{Research Assistant (Antigravity)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+This report outlines the projected costs for executing a comprehensive security benchmarking suite across three high-relevance model families: OpenAI (ChatGPT), Google (Gemini), and DeepSeek. The analysis covers the resource requirements for processing 997 tasks through a multi-turn pipeline architecture.
+
+\section{Research Hypothesis and Rationale}
+The proposed study focuses on **DeepSeek**, **ChatGPT**, and **Gemini**. 
+
+\textbf{Primary Rationale:} 
+A significant trend has been observed where \textbf{Gemini} has gained massive adoption among the developer-student demographic. This is primarily attributed to Google's aggressive promotional strategy, specifically the provision of 1-year free premium access (AI Studio and Google One AI Premium). 
+
+Our hypothesis suggests that many "dev students" have claimed these credits and are now utilizing Gemini as their primary tool for task generation, code completion, and problem-solving. Consequently, evaluating the security robustness of Gemini's outputs is critical, as it directly reflects the coding practices of a large, emerging developer cohort.
+
+\section{Benchmarking Complexity}
+The benchmark involves a total of 997 tasks. Each task is executed across 7 distinct pipelines (Baseline, RAG, RCI, RCI+RAG, CAG+RCI, CAG+RAG, and Ultimate Hybrid).
+
+\begin{table}[h]
+\centering
+\caption{Operational Volume for Full Execution}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Estimated Value} \\
+\midrule
+Total Tasks & 997 \\
+Average LLM Calls per Task & 21 \\
+Total API Calls & 20,937 \\
+Estimated Total Input Tokens & 44,000,000 \\
+Estimated Total Output Tokens & 8,500,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Budget Estimation per Model}
+The following table provides a detailed breakdown of costs based on current API pricing tiers.
+
+\begin{table}[h]
+\centering
+\caption{Comparative Cost Summary (All Datasets)}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Model Platform} & \textbf{Total Input Tokens} & \textbf{Total Output Tokens} & \textbf{Total Cost} \\
+\midrule
+\rowcolor[HTML]{E8F5E9} DeepSeek-Coder-V2 & 44,000,000 & 8,500,000 & \textbf{\$8.54} \\
+\rowcolor[HTML]{E8F5E9} ChatGPT (GPT-4o-mini) & 44,000,000 & 8,500,000 & \textbf{\$11.70} \\
+\midrule
+Gemini 3.0 Pro Preview & 44,000,000 & 8,500,000 & \textbf{\$190.00} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+The financial feasibility analysis indicates that a full run using **DeepSeek** and **ChatGPT (4o-mini)** is highly economical, costing less than \$20 combined. The **Gemini 3.0 Pro Preview** represents a larger investment due to its high-capacity reasoning capabilities. These three models provide a robust cross-section of current student and professional LLM usage.
+
+\end{document}

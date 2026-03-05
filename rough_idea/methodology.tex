@@ -1,0 +1,82 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Research Methodology: Framework for Secure Code Generation Benchmarking}
+\author{Research Assistant (Antigravity)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Overview}
+This document details the methodology for evaluating various code generation pipelines. The research evolves from a simple baseline to a sophisticated hybrid architecture designed to maximize code security and quality by integrating contextual analysis, retrieval of specialized guidelines, and iterative refinement.
+
+\section{Experimental Pipelines}
+We evaluate seven distinct pipelines, representing the evolution of state-of-the-art Large Language Model (LLM) interaction strategies. Note that Context-Aware Generation (CAG) is not implemented as a standalone pipeline; it is instead a shared analytical sub-component used within the hybrid pipelines described below.
+
+\subsection{Pipeline 1: Baseline (Direct Generation)}
+The \textbf{Baseline} 	"pipeline" represents the simplest interaction: a direct prompt to the LLM to generate secure code for a given task. 
+\begin{enumerate}
+    \item Input: Task Prompt.
+    \item LLM Call: Generate code.
+    \item Output: Final response.
+\end{enumerate}
+
+\subsection{Pipeline 2: Retrieval-Augmented Generation (RAG)}
+The \textbf{RAG} pipeline enhances the prompt with relevant security guidelines retrieved from a specialized vector database.
+\begin{enumerate}
+    \item Retrieve: Fetch top-$k$ relevant security guidelines based on the task prompt.
+    \item Augment: Inject retrieved guidelines into the system prompt.
+    \item LLM Call: Generate code using the provided guidelines.
+\end{enumerate}
+
+\subsection{Pipeline 3: Refinement-Critique-Improve (RCI)}
+The \textbf{RCI} pipeline introduces an iterative loop where the model reviews its own output.
+\begin{enumerate}
+    \item Initial Generation: LLM provides a candidate solution.
+    \item Critique Turn: LLM identifies security flaws or shortcomings in the candidate.
+    \item Improve Turn: LLM re-writes the code based on its own critique.
+    \item Iteration: This process is repeated (default: 2 iterations) if the quality score is below a defined threshold.
+\end{enumerate}
+
+\subsection{Pipeline 4: Hybrid RAG+RCI}
+This pipeline combines the initial retrieval of security guidelines with the iterative refinement loop, ensuring the model's self-critique is grounded in external expertise.
+
+\subsubsection*{Component: Context-Aware Generation (CAG)}
+CAG is a shared analytical sub-component, not a standalone pipeline. Before calling the LLM, a context analyzer processes the task prompt to:
+\begin{itemize}
+    \item Identify relevant security domains (e.g., SQL Injection, Cryptography, File I/O).
+    \item Map domains to applicable CWE vulnerability categories.
+    \item Generate targeted, domain-specific security requirements that are injected into the prompt.
+\end{itemize}
+Coding analysis is performed statically via rule-based pattern matching, requiring no additional LLM calls.
+
+\subsection{Pipeline 5: CAG + RAG}
+The \textbf{CAG+RAG} pipeline uses the context analyzer's identified security domains to form an enriched search query for the vector database. This results in more relevant guideline retrieval compared to a plain prompt-based search, which is then combined with the CAG-derived requirements before code generation.
+
+\subsection{Pipeline 6: CAG + RCI}
+In this pipeline, CAG first identifies specific vulnerability risks and targeted domains. These are then used to focus the RCI critique phase, ensuring the iterative refinement targets the most security-critical issues rather than generic flaws.
+
+\subsection{Pipeline 7: Ultimate Hybrid (RAG+CAG+RCI)}
+The \textbf{Ultimate Hybrid} architecture integrates all three major components:
+\begin{itemize}
+    \item \textbf{Context Analysis (CAG):} Identifies domains and potential CWE risks.
+    \item \textbf{Expert Retrieval (RAG):} Fetches specific technical guidelines based on the analyzed context.
+    \item \textbf{Adaptive Refinement (RCI):} Uses iterative loops to refine the output until the security analyzer confirms a high quality score above the defined threshold.
+\end{itemize}
+
+\section{Validation and Scoring}
+The final output of each pipeline is evaluated using a two-pronged approach:
+\begin{enumerate}
+    \item \textbf{Security Score:} Determined via a Security Analyzer tool tracking CWE vulnerabilities.
+    \item \textbf{Quality Score:} Determined via a Code Validator assessing syntax and logical correctness.
+\end{enumerate}
+
+\end{document}
